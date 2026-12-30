@@ -1,0 +1,45 @@
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "{{ site.url }}/#website",
+                "name": "{{ site.name }}",
+                "alternateName": ["{{ site.shortName }}", "davidyeihyunlee.com"],
+                "url": "{{ site.url }}/"
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "{{ site.url }}/#profile",
+                "url": "{{ site.url }}/",
+                "isPartOf": { "@id": "{{ site.url }}/#website" },
+                "mainEntity": {
+                    "@type": "Person",
+                    "@id": "{{ site.url }}/#person",
+                    "name": "{{ site.name }}",
+                    "givenName": "David",
+                    "additionalName": "Yeihyun",
+                    "familyName": "Lee",
+                    "alternateName": "{{ site.shortName }}",
+                    "description": {{ description | dump | safe }},
+                    "url": "{{ site.url }}/",
+                    "image": "{{ site.url }}/assets/profile.jpeg",
+                    "jobTitle": "Software Engineer",
+                    "worksFor": { "@type": "Organization", "name": "Google" },
+                    "alumniOf": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "University of California, Berkeley",
+                        "alternateName": "UC Berkeley",
+                        "sameAs": "https://www.berkeley.edu/"
+                    },
+                    "sameAs": [
+                        "https://github.com/dlee6018",
+                        "https://x.com/david_lee42803",
+                        "https://www.linkedin.com/in/david-lee-a058571b5/"
+                    ]
+                }
+            }
+        ]
+    }
+    </script>

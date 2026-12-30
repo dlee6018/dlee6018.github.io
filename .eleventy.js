@@ -1,7 +1,8 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("site", {
     url: "https://davidyeihyunlee.com",
-    name: "David Lee",
+    name: "David Yeihyun Lee",
+    shortName: "David Lee",
   });
 
   eleventyConfig.addCollection("sitemap", (collectionApi) => {

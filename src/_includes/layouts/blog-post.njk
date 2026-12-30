@@ -30,7 +30,9 @@
         "datePublished": "{{ date | isoDate }}",
         "author": {
             "@type": "Person",
-            "name": "{{ site.name }}"
+            "@id": "{{ site.url }}/#person",
+            "name": "{{ site.name }}",
+            "url": "{{ site.url }}/"
         },
         "url": "{{ site.url }}{{ page.url }}"
     }

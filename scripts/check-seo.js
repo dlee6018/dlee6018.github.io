@@ -20,6 +20,20 @@ for (const page of pages) {
   }
 }
 
+const home = fs.readFileSync(path.join(process.cwd(), "_site/index.html"), "utf8");
+for (const token of ["<h1>David Yeihyun Lee</h1>", "David Lee", "UC Berkeley"]) {
+  if (!home.includes(token)) {
+    console.error(`Missing "${token}" on the home page`);
+    process.exit(1);
+  }
+}
+const jsonLd = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!jsonLd) {
+  console.error("Missing JSON-LD on the home page");
+  process.exit(1);
+}
+JSON.parse(jsonLd[1]);
+
 const sitemap = fs.readFileSync(path.join(process.cwd(), "_site/sitemap.xml"), "utf8");
 const postCount = (sitemap.match(/blogs\/.*\.html/g) || []).length;
 if (postCount < 2) {

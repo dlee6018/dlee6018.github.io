@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     {% include "partials/head-seo.njk" %}
+    {% if page.url == "/" %}{% include "partials/home-jsonld.njk" %}{% endif %}
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
